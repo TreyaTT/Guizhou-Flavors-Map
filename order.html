@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在线点单 - 黔味地图，HTML 表单与 JavaScript 校验练习。">
+  <title>在线点单 · 黔味地图</title>
+  <link type="text/css" rel="stylesheet" href="css/style.css">
+  <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+  <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body onload="clockTime()">
+
+<header id="top" class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1>黔味地图<span class="en">Guizhou Flavors Map</span></h1>
+      <p class="tagline">一酸入黔 · 百味成席<span class="en">Sourness enters Guizhou, a hundred flavors fill the table</span></p>
+    </div>
+    <p class="clock">现在 <span id="displayTime">00:00:00</span> ｜ 营业 09:00 - 21:00<span class="en">Now | Opening hours 09:00 - 21:00</span></p>
+    <nav class="site-nav">
+      <a href="index.html">首页<span class="en">Home</span></a>
+      <a href="dishes.html">美食图鉴<span class="en">Dish guide</span></a>
+      <a href="table.html">风味表格<span class="en">Flavor table</span></a>
+      <a href="order.html" class="current">在线点单<span class="en">Order online</span></a>
+      <a href="tech.html">课堂技术<span class="en">Class techniques</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="order" class="section">
+    <h2>在线点单<span class="en">Order online</span></h2>
+    <p class="lead">表单用 <code>fieldset / legend / table</code> 布局；下拉框用 <code>select + optgroup</code> 分类；口味框带 <code>datalist</code> 联想；提交时由 JavaScript 的 <code>validate()</code> 校验。</p>
+    <form name="orderForm" id="orderForm" method="get" action="" onsubmit="return validate();">
+      <fieldset>
+        <legend>黔味点单<span class="en">Guizhou order</span></legend>
+        <table class="order-table">
+          <tr>
+            <td><label for="customerName">姓名<span class="en">Name</span></label></td>
+            <td><input type="text" id="customerName" name="customerName" required placeholder="请输入姓名"></td>
+          </tr>
+          <tr>
+            <td><label for="phone">手机号<span class="en">Phone</span></label></td>
+            <td><input type="text" id="phone" name="phone" required pattern="1[0-9]{10}" placeholder="11 位手机号"></td>
+          </tr>
+          <tr>
+            <td><label for="dishSelect">选菜品<span class="en">Choose a dish</span></label></td>
+            <td>
+              <select id="dishSelect" name="dishSelect" onchange="updatePrice()">
+                <option value="0">请选择一道菜 / Choose a dish</option>
+                <optgroup label="黔菜 / Signature">
+                  <option value="68">酸汤牛肉（小锅） 68 元 / Sour soup beef (small pot) 68 yuan</option>
+                  <option value="88">酸汤鱼 88 元 / Sour soup fish 88 yuan</option>
+                  <option value="58">辣子鸡 58 元 / Guizhou spicy chicken 58 yuan</option>
+                  <option value="68">贵州烙锅 68 元 / Guizhou griddle pot 68 yuan</option>
+                </optgroup>
+                <optgroup label="小吃 / Snacks">
+                  <option value="18">丝娃娃 18 元 / Siwawa rolls 18 yuan</option>
+                  <option value="16">恋爱豆腐果 16 元 / Grilled tofu pockets 16 yuan</option>
+                  <option value="12">炸洋芋 12 元 / Fried potatoes 12 yuan</option>
+                </optgroup>
+                <optgroup label="粉面 / Noodles">
+                  <option value="22">豆花面 22 元 / Tofu noodles 22 yuan</option>
+                  <option value="16">都匀小吃粉 16 元 / Duyun rice noodles 16 yuan</option>
+                  <option value="26">安顺清炖牛肉粉 26 元 / Anshun beef noodle soup 26 yuan</option>
+                  <option value="28">水城羊肉粉 28 元 / Shuicheng lamb noodles 28 yuan</option>
+                  <option value="28">遵义羊肉粉 28 元 / Zunyi lamb noodles 28 yuan</option>
+                </optgroup>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="flavor">口味<span class="en">Flavor</span></label></td>
+            <td>
+              <input type="text" id="flavor" name="flavor" list="flavorList" placeholder="输入或选择口味">
+              <datalist id="flavorList">
+                <option value="酸辣" label="Hot &amp; sour"></option>
+                <option value="微辣" label="Mild"></option>
+                <option value="不辣" label="No chili"></option>
+                <option value="加辣" label="Extra hot"></option>
+              </datalist>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="quantity">数量<span class="en">Quantity</span></label></td>
+            <td><input type="text" id="quantity" name="quantity" value="1" onkeyup="updatePrice()" onchange="updatePrice()"></td>
+          </tr>
+          <tr>
+            <td><label for="note">备注<span class="en">Note</span></label></td>
+            <td><textarea id="note" name="note" rows="3" cols="28" placeholder="例如：少放折耳根"></textarea></td>
+          </tr>
+          <tr>
+            <td>价格<span class="en">Price</span></td>
+            <td>单价 <span id="unitPrice">0</span> 元 ｜ 合计 <strong><span id="totalPrice">0</span></strong> 元<span class="en">Unit price / Total</span></td>
+          </tr>
+          <tr>
+            <td colspan="2"><input type="submit" value="确认下单 / Place order"> <input type="reset" value="清空 / Clear" onclick="clearOrder()"></td>
+          </tr>
+        </table>
+        <p id="formMsg" class="msg">填完信息后点“确认下单”，JavaScript 会先校验。</p>
+      </fieldset>
+    </form>
+
+    <div id="orderResult">
+      <h3>我的点单<span class="en">My order</span></h3>
+      <ul id="orderList"><li>还没有下单，先点一份试试。<span class="en">No order yet — try one dish.</span></li></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>黔味地图 · 前端实践课结课项目 ｜ HTML + CSS + JavaScript + jQuery + Canvas + Forms</p>
+    <p class="credit">图片来源：Wikimedia Commons（作者与授权见 images/SOURCES.txt）｜ jQuery 3.7.1 来自 cdnjs，已本地化。</p>
+    <p><a href="#top">返回顶部</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

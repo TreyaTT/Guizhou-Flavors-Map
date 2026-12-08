@@ -1,0 +1,22 @@
+图片来源说明（菜品照片均为 Wikimedia Commons 上的真实实拍照片，无水印；背景插画为 AI 生成；仅用于课程作业展示）
+
+文件名                      作者                                   授权            原始页面
+suantang-beef.jpg           Leeinm                                 CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E9%85%B8%E6%B1%A4%E7%89%9B%E8%82%89.jpg
+siwawa.jpg                  Caitriana Nicholson                    CC BY-SA 2.0    https://commons.wikimedia.org/wiki/File:%E4%B8%9D%E5%A8%83%E5%A8%83_(28664736712).jpg
+douhuamian.jpg              Augusthaiho                            CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%8A%B1%E9%9D%A2_6993.jpg
+duyun-noodles.jpg           Rain5467                               Public domain   https://commons.wikimedia.org/wiki/File:%E9%83%BD%E5%8C%80%E5%B0%8F%E5%90%83_%E7%B2%89.jpg
+anshun-beef-noodles.jpg     N509FZ                                 CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:Qingdun_Niuroufen_at_a_restaurant_in_Xixiu,_Anshun_(20230404120753).jpg
+shuicheng-lamb-noodles.jpg  Liuxingy                               CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%98%8E_%E6%B0%B4%E5%9F%8E%E7%BE%8A%E8%82%89%E7%B2%89.jpg
+zunyi-lamb-soup.jpg         N509FZ                                 CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:Zunyi_mutton_rice_noodle_soup_(20180220124801).jpg
+long-table-feast.jpg        veton.picq.fr                          CC BY-SA 3.0    https://commons.wikimedia.org/wiki/File:Ethnie_dong_5430a.jpg
+suantang-fish.jpg           bryan... from Taipei, Taiwan            CC BY-SA 2.0    https://commons.wikimedia.org/wiki/File:Food_%E9%85%B8%E6%B9%AF%E9%AD%9A,_%E9%A7%B1%E5%B8%AB%E7%88%B6%E9%86%AC%E5%91%B3%E5%B7%9D%E5%AE%A2%E8%8F%9C,_%E5%8F%B0%E5%8C%97_(22438764872).jpg
+guizhou-laziji.jpg          Suginami                               CC0             https://commons.wikimedia.org/wiki/File:Laziji_%E8%BE%A3%E5%AD%90%E9%B8%A1.jpg
+laoguo.jpg                  WYRRRR                                 CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E8%B4%B5%E5%B7%9E%E7%83%99%E9%94%85.jpg
+fried-potatoes.jpg          瑞丽江的河水                           CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E5%B7%9D%E7%82%B8%E6%B4%8B%E8%8A%8B_-_2024-10-03.jpg
+grilled-tofu.jpg            鹿苑                                   CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E5%B1%8F%E7%83%A7%E8%B1%86%E8%85%90.jpg
+
+说明：suantang-fish.jpg 为台北餐厅的酸汤鱼实拍，grilled-tofu.jpg 为云南石屏烧豆腐实拍，在本项目中分别作为贵州酸汤鱼与恋爱豆腐果的视觉示意；其余菜品图均为对应菜品的实拍。
+
+guizhou-anime-bg.png        AI 生成的贵州主题插画背景（梯田、喀斯特山峰、侗寨风雨桥），仅用于课程作业展示。
+
+jQuery：jquery-3.7.1.min.js 来自 cdnjs（OpenJS Foundation，MIT 许可），已保存到本地 js 目录，页面离线可用。

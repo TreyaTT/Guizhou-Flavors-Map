@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="风味表格 - 黔味地图，表格标签与 CSS 美化练习。">
+  <title>风味表格 · 黔味地图</title>
+  <link type="text/css" rel="stylesheet" href="css/style.css">
+  <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+  <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body onload="clockTime()">
+
+<header id="top" class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1>黔味地图<span class="en">Guizhou Flavors Map</span></h1>
+      <p class="tagline">一酸入黔 · 百味成席<span class="en">Sourness enters Guizhou, a hundred flavors fill the table</span></p>
+    </div>
+    <p class="clock">现在 <span id="displayTime">00:00:00</span> ｜ 营业 09:00 - 21:00<span class="en">Now | Opening hours 09:00 - 21:00</span></p>
+    <nav class="site-nav">
+      <a href="index.html">首页<span class="en">Home</span></a>
+      <a href="dishes.html">美食图鉴<span class="en">Dish guide</span></a>
+      <a href="table.html" class="current">风味表格<span class="en">Flavor table</span></a>
+      <a href="order.html">在线点单<span class="en">Order online</span></a>
+      <a href="tech.html">课堂技术<span class="en">Class techniques</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="table" class="section">
+    <h2>风味对照表<span class="en">Flavor comparison</span></h2>
+    <p class="lead">这里用完整的 <code>table / caption / thead / tbody / tfoot</code> 结构，并用 <code>rowspan</code> 合并同类项，练的是讲义里的表格技术。</p>
+    <table border="1" cellspacing="0" class="flavor-table">
+      <caption>贵州美食风味对照表<span class="en">Guizhou food flavor comparison</span></caption>
+      <thead>
+        <tr>
+          <th>菜名<span class="en">Dish</span></th>
+          <th>类别<span class="en">Category</span></th>
+          <th>主要风味<span class="en">Main flavor</span></th>
+          <th>辣度<span class="en">Spiciness</span></th>
+          <th>推荐场景<span class="en">Best for</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>酸汤牛肉<span class="en">Sour soup beef</span></td><td rowspan="4">黔菜<span class="en">Signature</span></td><td>酸辣鲜<span class="en">Hot, sour &amp; fresh</span></td><td>7 / 10</td><td>朋友聚餐<span class="en">Friends gathering</span></td></tr>
+        <tr><td>酸汤鱼<span class="en">Sour soup fish</span></td><td>酸辣鲜嫩<span class="en">Hot, sour &amp; tender</span></td><td>6 / 10</td><td>宴席<span class="en">Feast</span></td></tr>
+        <tr><td>辣子鸡<span class="en">Guizhou spicy chicken</span></td><td>干香麻辣<span class="en">Dry-fragrant &amp; spicy</span></td><td>8 / 10</td><td>下饭<span class="en">With rice</span></td></tr>
+        <tr><td>贵州烙锅<span class="en">Guizhou griddle pot</span></td><td>香辣咸鲜<span class="en">Savory &amp; spicy</span></td><td>6 / 10</td><td>朋友小聚<span class="en">Casual gathering</span></td></tr>
+        <tr><td>丝娃娃<span class="en">Siwawa rolls</span></td><td rowspan="3">小吃<span class="en">Snack</span></td><td>清爽酸辣<span class="en">Light &amp; hot-sour</span></td><td>2 / 10</td><td>开胃小吃<span class="en">Appetizer</span></td></tr>
+        <tr><td>恋爱豆腐果<span class="en">Grilled tofu pockets</span></td><td>焦香糊辣<span class="en">Charred &amp; spicy</span></td><td>5 / 10</td><td>街头小吃<span class="en">Street snack</span></td></tr>
+        <tr><td>炸洋芋<span class="en">Fried potatoes</span></td><td>外酥里糯<span class="en">Crisp &amp; fluffy</span></td><td>5 / 10</td><td>街头小吃<span class="en">Street snack</span></td></tr>
+        <tr><td>豆花面<span class="en">Tofu noodles</span></td><td rowspan="5">粉面<span class="en">Noodles</span></td><td>豆香糊辣<span class="en">Bean &amp; charred chili</span></td><td>4 / 10</td><td>早餐<span class="en">Breakfast</span></td></tr>
+        <tr><td>都匀小吃粉<span class="en">Duyun rice noodles</span></td><td>汤鲜微辣<span class="en">Clear &amp; mildly hot</span></td><td>5 / 10</td><td>早餐<span class="en">Breakfast</span></td></tr>
+        <tr><td>安顺清炖牛肉粉<span class="en">Anshun beef noodle soup</span></td><td>清炖鲜香<span class="en">Clear &amp; aromatic</span></td><td>3 / 10</td><td>午餐<span class="en">Lunch</span></td></tr>
+        <tr><td>水城羊肉粉<span class="en">Shuicheng lamb noodles</span></td><td>香辣浓郁<span class="en">Rich &amp; spicy</span></td><td>6 / 10</td><td>午餐<span class="en">Lunch</span></td></tr>
+        <tr><td>遵义羊肉粉<span class="en">Zunyi lamb noodles</span></td><td>浓汤酸辣<span class="en">Rich &amp; hot-sour</span></td><td>7 / 10</td><td>早餐 / 午餐<span class="en">Breakfast / Lunch</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="5">本表仅用于课堂项目展示，数据来自美食图鉴页面。</td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>黔味地图 · 前端实践课结课项目 ｜ HTML + CSS + JavaScript + jQuery + Canvas + Forms</p>
+    <p class="credit">图片来源：Wikimedia Commons（作者与授权见 images/SOURCES.txt）｜ jQuery 3.7.1 来自 cdnjs，已本地化。</p>
+    <p><a href="#top">返回顶部</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

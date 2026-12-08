@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="美食图鉴 - 黔味地图，十二道贵州味道与 jQuery 筛选特效。">
+  <title>美食图鉴 · 黔味地图</title>
+  <link type="text/css" rel="stylesheet" href="css/style.css">
+  <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+  <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body onload="clockTime()">
+
+<header id="top" class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1>黔味地图<span class="en">Guizhou Flavors Map</span></h1>
+      <p class="tagline">一酸入黔 · 百味成席<span class="en">Sourness enters Guizhou, a hundred flavors fill the table</span></p>
+    </div>
+    <p class="clock">现在 <span id="displayTime">00:00:00</span> ｜ 营业 09:00 - 21:00<span class="en">Now | Opening hours 09:00 - 21:00</span></p>
+    <nav class="site-nav">
+      <a href="index.html">首页<span class="en">Home</span></a>
+      <a href="dishes.html" class="current">美食图鉴<span class="en">Dish guide</span></a>
+      <a href="table.html">风味表格<span class="en">Flavor table</span></a>
+      <a href="order.html">在线点单<span class="en">Order online</span></a>
+      <a href="tech.html">课堂技术<span class="en">Class techniques</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="dishes" class="section">
+    <h2>美食图鉴<span class="en">Dish guide</span></h2>
+    <p class="lead">十二道贵州味道。<span class="en">Twelve flavors of Guizhou.</span> 用 jQuery 按钮筛选分类，点击“看看做法”展开 <code>details &gt; summary</code> 折叠内容。</p>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-cat="all">全部<span class="en">All</span></button>
+      <button type="button" class="filter-btn" data-cat="main">黔菜<span class="en">Signature</span></button>
+      <button type="button" class="filter-btn" data-cat="snack">小吃<span class="en">Snacks</span></button>
+      <button type="button" class="filter-btn" data-cat="noodle">粉面<span class="en">Noodles</span></button>
+    </div>
+
+    <div id="dishList" class="dish-grid">
+      <article class="dish-card" data-cat="main">
+        <img src="images/suantang-beef.jpg" alt="酸汤牛肉实拍">
+        <h3>酸汤牛肉<span class="en">Sour soup beef</span></h3>
+        <p class="dish-meta">黔菜 ｜ 辣度 <meter value="7" min="0" max="10">7 / 10</meter><span class="en">Signature dish | Spiciness 7/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>米汤自然发酵出红酸汤，煮沸后下牛肉片、木姜子和时蔬，酸辣开胃，是贵州人待客的头道菜。<span class="en">Red sour soup is fermented from rice water, then boiled with sliced beef, litsea cubeba and seasonal vegetables. Hot and sour, it is the first dish Guizhou families serve guests.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="main">
+        <img src="images/suantang-fish.jpg" alt="酸汤鱼实拍">
+        <h3>酸汤鱼<span class="en">Sour soup fish</span></h3>
+        <p class="dish-meta">黔菜 ｜ 辣度 <meter value="6" min="0" max="10">6 / 10</meter><span class="en">Signature dish | Spiciness 6/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>红酸汤煮开后下整条鱼或鱼片，加木姜子、豆腐和时蔬，汤色红亮，鱼肉嫩滑。黔东南苗寨侗寨的长桌宴上，酸汤鱼总压得住场。<span class="en">Red sour soup is brought to a boil, then fish, litsea cubeba, tofu and seasonal vegetables go in. Bright red broth and tender fish make it the centerpiece of a Miao or Dong long-table feast.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="main">
+        <img src="images/guizhou-laziji.jpg" alt="辣子鸡实拍">
+        <h3>辣子鸡<span class="en">Guizhou spicy chicken</span></h3>
+        <p class="dish-meta">黔菜 ｜ 辣度 <meter value="8" min="0" max="10">8 / 10</meter><span class="en">Signature dish | Spiciness 8/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>贵州做法先用糍粑辣椒把鸡块炒到干香，再下干辣椒煸，辣味厚而不燥。吃的时候要在辣椒里找鸡块，越嚼越香。<span class="en">The Guizhou version stir-fries chicken with pounded glutinous chili until dry-fragrant, then adds dried chilies. The heat is deep rather than sharp — you hunt for the chicken among the chilies, and the more you chew the better it gets.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="main">
+        <img src="images/laoguo.jpg" alt="贵州烙锅实拍">
+        <h3>贵州烙锅<span class="en">Guizhou griddle pot</span></h3>
+        <p class="dish-meta">黔菜 ｜ 辣度 <meter value="6" min="0" max="10">6 / 10</meter><span class="en">Signature dish | Spiciness 6/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>中间凸起的平底铁锅烧热，五花肉、洋芋、豆腐和蔬菜摆上去慢慢烙熟，边烙边蘸辣椒面。几个人围着一锅吃，热闹又入味。<span class="en">A domed flat iron griddle is heated, then pork belly, potatoes, tofu and vegetables are cooked slowly on it and dipped in chili powder. Everyone gathers around the same pan — lively and deeply flavored.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="snack">
+        <img src="images/siwawa.jpg" alt="丝娃娃配菜实拍">
+        <h3>丝娃娃<span class="en">Siwawa rolls</span></h3>
+        <p class="dish-meta">小吃 ｜ 辣度 <meter value="2" min="0" max="10">2 / 10</meter><span class="en">Snack | Spiciness 2/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>薄如纸的面皮卷上十几种切成丝的蔬菜，浇一勺酸辣蘸水，一口一个，清爽得像把春天卷起来。<span class="en">Paper-thin wrappers roll around a dozen shredded vegetables, finished with a spoon of hot-and-sour dip. One bite is like rolling up spring.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="snack">
+        <img src="images/grilled-tofu.jpg" alt="烤豆腐实拍">
+        <h3>恋爱豆腐果<span class="en">Grilled tofu pockets</span></h3>
+        <p class="dish-meta">小吃 ｜ 辣度 <meter value="5" min="0" max="10">5 / 10</meter><span class="en">Snack | Spiciness 5/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>豆腐块放在炭火或铁板上烙到外皮焦脆、内里爆浆，剖开塞进折耳根和糊辣椒蘸水。贵阳街边一边烤一边吃，故名“恋爱豆腐果”。<span class="en">Tofu is grilled until the outside is crisp and the inside turns creamy, then split open and stuffed with fish mint and charred-chili dip. A Guiyang street snack best eaten while it is still sizzling.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="snack">
+        <img src="images/fried-potatoes.jpg" alt="炸洋芋实拍">
+        <h3>炸洋芋<span class="en">Fried potatoes</span></h3>
+        <p class="dish-meta">小吃 ｜ 辣度 <meter value="5" min="0" max="10">5 / 10</meter><span class="en">Snack | Spiciness 5/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>贵州人把土豆叫“洋芋”。洋芋切块炸到外酥里糯，撒上糊辣椒面、折耳根和香菜，装进纸碗边走边吃，是放学路上的味道。<span class="en">In Guizhou, potatoes are called yangyu. Cubes are fried until crisp outside and fluffy inside, then tossed with charred chili, fish mint and coriander — a paper-bowl snack for the walk home from school.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="noodle">
+        <img src="images/douhuamian.jpg" alt="豆花面实拍">
+        <h3>豆花面<span class="en">Tofu noodles</span></h3>
+        <p class="dish-meta">粉面 ｜ 辣度 <meter value="4" min="0" max="10">4 / 10</meter><span class="en">Noodles | Spiciness 4/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>遵义特色。嫩豆花盖在手工宽面上，蘸水用糊辣椒、折耳根和油辣椒调，豆香和辣香一起进嘴。<span class="en">A Zunyi specialty. Silken tofu tops handmade broad noodles, with a dip of charred chili, fish mint and chili oil — bean fragrance and heat in one mouthful.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="noodle">
+        <img src="images/duyun-noodles.jpg" alt="都匀小吃粉实拍">
+        <h3>都匀小吃粉<span class="en">Duyun rice noodles</span></h3>
+        <p class="dish-meta">粉面 ｜ 辣度 <meter value="5" min="0" max="10">5 / 10</meter><span class="en">Noodles | Spiciness 5/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>都匀街头的早点，米粉配肉臊、脆哨和酸萝卜，汤头清亮，辣度自己加，一碗下肚整天有劲。<span class="en">A Duyun street breakfast: rice noodles with minced meat, crispy pork bits and pickled radish in a clear broth. Add chili to taste; one bowl powers the whole day.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="noodle">
+        <img src="images/anshun-beef-noodles.jpg" alt="安顺清炖牛肉粉实拍">
+        <h3>安顺清炖牛肉粉<span class="en">Anshun beef noodle soup</span></h3>
+        <p class="dish-meta">粉面 ｜ 辣度 <meter value="3" min="0" max="10">3 / 10</meter><span class="en">Noodles | Spiciness 3/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>牛骨清汤慢炖，牛肉切大片，米粉滑而不烂。撒上香菜和糊辣椒，鲜得很安静。<span class="en">Beef bone broth simmered slow, thick slices of beef and slippery rice noodles. Finished with coriander and charred chili — a quietly fresh bowl.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="noodle">
+        <img src="images/shuicheng-lamb-noodles.jpg" alt="水城羊肉粉实拍">
+        <h3>水城羊肉粉<span class="en">Shuicheng lamb noodles</span></h3>
+        <p class="dish-meta">粉面 ｜ 辣度 <meter value="6" min="0" max="10">6 / 10</meter><span class="en">Noodles | Spiciness 6/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>六盘水的招牌。羊汤熬到发白，铺上薄切羊肉，再来一大勺油辣椒和花椒，冬天吃最舒服。<span class="en">The signature of Liupanshui. Lamb broth simmered until milky white, topped with thin lamb slices, chili oil and Sichuan pepper — pure comfort in winter.</span></p></details>
+      </article>
+
+      <article class="dish-card" data-cat="noodle">
+        <img src="images/zunyi-lamb-soup.jpg" alt="遵义羊肉粉实拍">
+        <h3>遵义羊肉粉<span class="en">Zunyi lamb noodles</span></h3>
+        <p class="dish-meta">粉面 ｜ 辣度 <meter value="7" min="0" max="10">7 / 10</meter><span class="en">Noodles | Spiciness 7/10</span></p>
+        <details><summary>看看做法<span class="en">See the method</span></summary><p>羊肉炖烂、汤色浓郁，配本地酸粉和蒜苗。辣油浮在汤面上一圈，香得让人惦记。<span class="en">Tender lamb in a rich broth with local sour noodles and garlic greens. A ring of chili oil floats on top — the aroma stays with you.</span></p></details>
+      </article>
+    </div>
+
+    <p class="btn-row">
+      <button type="button" id="expandAll">展开全部做法<span class="en">Open all methods</span></button>
+      <button type="button" id="collapseAll">收起全部做法<span class="en">Close all methods</span></button>
+      <button type="button" id="surpriseDish">随便挑一道<span class="en">Surprise me</span></button>
+    </p>
+    <p id="surpriseMsg" class="dish-surprise"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>黔味地图 · 前端实践课结课项目 ｜ HTML + CSS + JavaScript + jQuery + Canvas + Forms</p>
+    <p class="credit">图片来源：Wikimedia Commons（作者与授权见 images/SOURCES.txt）｜ jQuery 3.7.1 来自 cdnjs，已本地化。</p>
+    <p><a href="#top">返回顶部</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

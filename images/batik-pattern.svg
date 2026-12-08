@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <title>贵州扎染蓝纹样 · 太阳纹、涡旋纹、花叶纹与波浪纹</title>
+  <g fill="none" stroke="#294c9e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.16">
+    <!-- 太阳纹 -->
+    <circle cx="55" cy="55" r="19"/>
+    <circle cx="55" cy="55" r="10"/>
+    <path d="M55 26v8M55 76v8M26 55h8M76 55h8M34 34l6 6M70 70l6 6M76 34l-6 6M40 70l-6 6"/>
+    <!-- 涡旋纹 -->
+    <path d="M166 32c23 0 36 15 36 32s-15 30-32 30-28-13-28-26 11-22 22-22 15 9 15 15-5 11-11 11"/>
+    <circle cx="174" cy="62" r="3" fill="#294c9e" stroke="none"/>
+    <!-- 花叶纹 -->
+    <g transform="translate(55 165)">
+      <circle r="6"/>
+      <path d="M0-26c9 0 14 9 0 18-14-9-9-18 0-18zM0 26c9 0 14-9 0-18-14 9-9 18 0 18zM-26 0c0 9 9 14 18 0-9-14-18-9-18 0zM26 0c0 9-9 14-18 0 9-14 18-9 18 0z"/>
+      <path d="M-14-14l-5-5M14-14l5-5M-14 14l-5 5M14 14l5 5"/>
+    </g>
+    <!-- 波浪纹 -->
+    <path d="M110 208q13-13 26 0t26 0 26 0 26 0"/>
+    <path d="M110 214q13-13 26 0t26 0 26 0 26 0"/>
+    <!-- 点阵与边角连接纹 -->
+    <g fill="#294c9e" stroke="none">
+      <circle cx="12" cy="110" r="1.6"/><circle cx="28" cy="110" r="1.6"/><circle cx="44" cy="110" r="1.6"/>
+      <circle cx="180" cy="116" r="1.6"/><circle cx="196" cy="116" r="1.6"/><circle cx="212" cy="116" r="1.6"/>
+      <circle cx="110" cy="105" r="1.6"/><circle cx="126" cy="105" r="1.6"/>
+    </g>
+    <path d="M0 0h30M0 0v30M220 220h-30M220 220v-30"/>
+    <path d="M190 0h30v30M30 220H0v-30"/>
+  </g>
+</svg>

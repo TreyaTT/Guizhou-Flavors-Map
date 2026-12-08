@@ -1,0 +1,843 @@
+/* 黔味地图 · 贵州美食数字体验站
+   样式写法刻意贴近课堂讲义：元素/ID/class 选择器、分组、后代与子选择器、
+   盒模型、float/clear、position、display、transition、@keyframes、2D transform。 */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", "SimSun", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #3b2b20;
+  background-color: #fff8ef;
+  background-image: url("../images/batik-pattern.svg");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+a {
+  color: #8b1a1a;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #d94f2b;
+  text-decoration: underline;
+}
+
+code {
+  background-color: #f6e3c5;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+/* 英文小字：跟随中文，字号更小、颜色更浅 */
+.en {
+  display: block;
+  font-size: 0.68em;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #8c735c;
+  margin-top: 2px;
+}
+
+.site-header .en {
+  color: #ffe0b2;
+}
+
+.site-nav a.current .en {
+  color: #3b2b20;
+}
+
+.site-nav .en, .clock .en, button .en, summary .en {
+  display: inline;
+  margin-left: 6px;
+  margin-top: 0;
+  color: inherit;
+}
+
+/* 时钟的英文换行，避免右侧列过宽 */
+.clock .en {
+  display: block;
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.wrap {
+  width: 94%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  background-color: #8b1a1a;
+  color: white;
+  padding: 16px 0 12px;
+  border-bottom: 5px solid #e8a33d;
+}
+
+.header-inner {
+  position: relative;
+}
+
+/* 清除页头里的浮动，避免导航与时钟重叠 */
+.header-inner:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.brand {
+  float: left;
+  width: 19%;
+}
+
+.brand h1 {
+  font-size: 28px;
+  letter-spacing: 2px;
+  animation: titleGlow 4s infinite;
+}
+
+.brand h1 .en {
+  font-size: 0.5em;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 13px;
+  color: #ffe0b2;
+}
+
+.clock {
+  float: right;
+  width: 21%;
+  text-align: right;
+  font-size: 12px;
+  color: #ffe0b2;
+  margin-top: 0;
+}
+
+/* 导航移到顶栏横幅正中间，与品牌、时钟同一行 */
+.site-nav {
+  float: left;
+  width: 60%;
+  text-align: center;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.site-nav a {
+  color: white;
+  display: inline-block;
+  padding: 5px 9px;
+  margin-right: 3px;
+  border-radius: 16px;
+  font-size: 14px;
+  transition: background-color 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.site-nav a .en {
+  font-size: 0.65em;
+  margin-left: 5px;
+}
+
+.site-nav a:hover {
+  background-color: #d94f2b;
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.site-nav a.current {
+  background-color: #e8a33d;
+  color: #3b2b20;
+}
+
+@keyframes titleGlow {
+  0%   { color: white; }
+  50%  { color: #ffd27f; }
+  100% { color: white; }
+}
+
+/* ---------- hero ---------- */
+.section {
+  clear: both;
+  padding: 40px 0 10px;
+}
+
+.hero {
+  padding: 36px 0 24px;
+  border-bottom: 2px dashed #e0b98a;
+}
+
+/* 清除浮动，让虚线出现在内容下方而不是内容上方 */
+.hero:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.hero-text {
+  float: left;
+  width: 38%;
+  padding-right: 3%;
+}
+
+.hero-art {
+  float: right;
+  width: 58%;
+  text-align: left;
+}
+
+.hero-title {
+  font-size: 32px;
+  color: #8b1a1a;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.hero-title .en {
+  font-size: 0.52em;
+  letter-spacing: 0.5px;
+}
+
+.lead {
+  font-size: 15px;
+  color: #5d4a3a;
+  margin-bottom: 18px;
+}
+
+.hint, .note {
+  font-size: 12px;
+  color: #8c735c;
+}
+
+/* 首页左栏的苗族盛装照片，呼应贵州民族饮食文化 */
+.culture-photo {
+  margin-top: 14px;
+  padding: 8px;
+  background-color: white;
+  border: 2px solid #e8c9a0;
+  border-radius: 12px;
+}
+
+.culture-photo img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 8px;
+  border: 1px solid #e8c9a0;
+}
+
+.culture-photo figcaption {
+  font-size: 13px;
+  color: #8b1a1a;
+  padding: 8px 4px 2px;
+}
+
+.culture-photo figcaption .en {
+  font-size: 0.7em;
+  color: #8c735c;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  color: white;
+  background-color: #8b1a1a;
+  border: 2px solid #8b1a1a;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+}
+
+button:hover {
+  background-color: #d94f2b;
+  border-color: #d94f2b;
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.btn-main {
+  font-size: 16px;
+  padding: 10px 22px;
+}
+
+.canvas-controls {
+  margin-top: 12px;
+  text-align: left;
+}
+
+.canvas-controls button {
+  background-color: #e8a33d;
+  border-color: #e8a33d;
+  color: #3b2b20;
+}
+
+.canvas-box {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: white;
+  border: 3px solid #e8a33d;
+  border-radius: 16px;
+}
+
+#foodCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #ffe9cc;
+  border: 2px solid #8b1a1a;
+  border-radius: 10px;
+}
+
+#canvasNote {
+  text-align: left;
+  margin-top: 8px;
+}
+
+/* ---------- 首页分页入口 ---------- */
+.page-links {
+  padding-bottom: 30px;
+}
+
+.link-grid {
+  font-size: 0;
+}
+
+.link-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 23%;
+  min-width: 200px;
+  margin: 1%;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: white;
+  border: 2px solid #e8c9a0;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #3b2b20;
+  transition: all 0.4s ease-in-out;
+}
+
+.link-card:hover {
+  border-color: #d94f2b;
+  transform: translateY(-6px);
+  text-decoration: none;
+}
+
+.link-card strong {
+  display: block;
+  font-size: 18px;
+  color: #8b1a1a;
+  margin-bottom: 6px;
+}
+
+.link-card span {
+  font-size: 12px;
+  color: #8c735c;
+}
+
+.link-card .en {
+  display: block;
+  font-size: 0.72em;
+  color: #8c735c;
+  margin-top: 2px;
+}
+
+/* ---------- dish cards ---------- */
+.section h2 {
+  font-size: 25px;
+  color: #8b1a1a;
+  border-left: 6px solid #e8a33d;
+  padding-left: 12px;
+  margin-bottom: 12px;
+}
+
+.filter-bar {
+  margin: 14px 0 22px;
+}
+
+.filter-btn {
+  background-color: white;
+  color: #8b1a1a;
+  margin-right: 8px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background-color: #8b1a1a;
+  color: white;
+}
+
+.dish-grid {
+  font-size: 0;
+}
+
+.dish-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 30%;
+  min-width: 260px;
+  margin: 0 1.5% 22px;
+  padding: 14px;
+  box-sizing: border-box;
+  background-color: white;
+  border: 2px solid #e8c9a0;
+  border-radius: 14px;
+  font-size: 14px;
+  box-shadow: 0 3px 0 #e8c9a0;
+  transition: all 0.5s ease-in-out;
+}
+
+.dish-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #d94f2b;
+}
+
+.dish-card img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e8c9a0;
+}
+
+.dish-card h3 {
+  color: #8b1a1a;
+  font-size: 19px;
+  margin: 10px 0 4px;
+}
+
+.dish-meta {
+  font-size: 13px;
+  color: #6b5544;
+  margin-bottom: 8px;
+}
+
+meter {
+  width: 90px;
+  height: 12px;
+  vertical-align: middle;
+}
+
+details {
+  border-top: 1px dashed #e0b98a;
+  padding-top: 8px;
+}
+
+summary {
+  cursor: pointer;
+  color: #a33d1d;
+  font-weight: bold;
+}
+
+summary:hover {
+  color: #d94f2b;
+}
+
+details p {
+  font-size: 13px;
+  color: #5d4a3a;
+  padding-top: 6px;
+}
+
+.btn-row {
+  margin: 6px 0 10px;
+}
+
+.btn-row button {
+  background-color: #e8a33d;
+  color: #3b2b20;
+  border-color: #e8a33d;
+  margin-right: 10px;
+}
+
+/* ---------- 风味飘带 ---------- */
+.flavor-ribbon {
+  overflow: hidden;
+  padding: 7px 0;
+  background-color: #294c9e;
+  border-top: 3px solid #e8a33d;
+  border-bottom: 3px solid #e8a33d;
+}
+
+.ribbon-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ribbonRun 26s linear infinite;
+}
+
+.ribbon-half {
+  display: inline-block;
+}
+
+.ribbon-half span {
+  display: inline-block;
+  padding: 0 22px;
+  color: #fff3d6;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.ribbon-half span .en {
+  display: inline;
+  margin-left: 5px;
+  color: #cdd9ff;
+  font-size: 0.72em;
+  font-weight: 400;
+}
+
+@keyframes ribbonRun {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- 一城一味 · 黔味地图 ---------- */
+.flavor-map-section:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.map-canvas {
+  float: left;
+  width: 55%;
+}
+
+.map-canvas svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.map-shape {
+  fill: #dfe8fb;
+  stroke: #294c9e;
+  stroke-width: 2.5;
+}
+
+.map-wave {
+  fill: none;
+  stroke: #294c9e;
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+
+.map-dot {
+  fill: #e8a33d;
+  stroke: #8b1a1a;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: fill 0.3s ease-in-out;
+}
+
+.map-dot:hover, .map-dot.active {
+  fill: #d94f2b;
+}
+
+.map-label {
+  font-size: 13px;
+  font-weight: bold;
+  fill: #3b2b20;
+  text-anchor: middle;
+}
+
+.map-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b5544;
+  text-align: center;
+}
+
+.map-tip .en {
+  display: inline;
+  margin-left: 6px;
+}
+
+.region-card {
+  float: right;
+  width: 42%;
+  min-height: 320px;
+  box-sizing: border-box;
+  padding: 18px;
+  background-color: white;
+  border: 2px solid #e8c9a0;
+  border-radius: 14px;
+}
+
+.region-card h3 {
+  font-size: 22px;
+  color: #8b1a1a;
+  margin-bottom: 4px;
+}
+
+.region-dish {
+  font-size: 15px;
+  font-weight: bold;
+  color: #a33d1d;
+  margin-bottom: 10px;
+}
+
+.region-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e8c9a0;
+}
+
+.region-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #5d4a3a;
+}
+
+.dish-surprise {
+  min-height: 24px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #8b1a1a;
+}
+
+.dish-surprise strong {
+  color: #d94f2b;
+}
+
+.dish-surprise .en {
+  display: inline;
+  margin-left: 8px;
+  color: #8c735c;
+}
+
+/* ---------- tables ---------- */
+.flavor-table {
+  border: 2px solid #8b1a1a;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 18px 0 10px;
+  background-color: white;
+  font-size: 15px;
+}
+
+.flavor-table caption {
+  background-color: #e8a33d;
+  color: #3b2b20;
+  font-weight: bold;
+  text-align: left;
+  padding: 8px 12px;
+  border: 2px solid #8b1a1a;
+  border-bottom: none;
+}
+
+.flavor-table th {
+  background-color: #8b1a1a;
+  color: white;
+  text-align: left;
+  padding: 11px 12px;
+  border: 1px solid #8b1a1a;
+}
+
+.flavor-table th .en {
+  color: #ffe0b2;
+}
+
+.flavor-table td {
+  padding: 10px 12px;
+  border: 1px solid #e0b98a;
+  text-align: left;
+}
+
+.flavor-table tbody tr:hover td {
+  background-color: #fff0d6;
+}
+
+.flavor-table tbody {
+  background-color: white;
+}
+
+.flavor-table tfoot td {
+  background-color: lightgoldenrodyellow;
+  color: #6b5544;
+  font-size: 13px;
+}
+
+/* ---------- form ---------- */
+.order-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.order-table td {
+  padding: 9px 8px;
+  border-bottom: 1px dashed #e0b98a;
+}
+
+.order-table td:first-child {
+  width: 140px;
+  font-weight: bold;
+  color: #8b1a1a;
+}
+
+fieldset {
+  border: 2px solid #e8a33d;
+  border-radius: 12px;
+  padding: 18px;
+  background-color: white;
+}
+
+legend {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8b1a1a;
+  padding: 0 10px;
+}
+
+input[type="text"], select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 7px 9px;
+  border: 1px solid #d9b68a;
+  border-radius: 6px;
+  background-color: #fffdf8;
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus {
+  border-color: #d94f2b;
+  outline: none;
+}
+
+.msg {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b5544;
+}
+
+#orderResult {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background-color: #fff0d6;
+  border-left: 5px solid #e8a33d;
+  border-radius: 8px;
+}
+
+#orderResult h3 {
+  color: #8b1a1a;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+#orderList {
+  padding-left: 22px;
+  font-size: 14px;
+}
+
+.code-box {
+  margin-top: 18px;
+  background-color: white;
+  border: 1px solid #e0b98a;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+pre {
+  background-color: #3b2b20;
+  color: #ffe0b2;
+  padding: 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  clear: both;
+  margin-top: 46px;
+  padding: 22px 0 30px;
+  background-color: #3b2b20;
+  color: #ffe0b2;
+  font-size: 12px;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #ffd27f;
+}
+
+.credit {
+  color: #d9b68a;
+  margin: 6px 0;
+}
+
+/* ---------- 不同屏幕宽度下的自适应 ---------- */
+@media (max-width: 980px) {
+  .brand, .clock {
+    float: none;
+    width: 100%;
+    text-align: left;
+  }
+  .site-nav {
+    float: none;
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    margin-top: 10px;
+  }
+  .hero-text, .hero-art {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+  }
+  .hero-art {
+    margin-top: 24px;
+  }
+  .link-card, .dish-card {
+    width: 46%;
+  }
+  .map-canvas, .region-card {
+    float: none;
+    width: 100%;
+  }
+  .region-card {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand h1 {
+    font-size: 26px;
+  }
+  .hero-title {
+    font-size: 26px;
+  }
+  .site-nav a {
+    font-size: 12px;
+    padding: 4px 7px;
+    margin-right: 3px;
+  }
+  .link-card, .dish-card {
+    width: 100%;
+  }
+  .dish-card img {
+    height: 170px;
+  }
+}

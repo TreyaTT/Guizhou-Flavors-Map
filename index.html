@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="黔味地图首页 - 贵州美食数字体验站，综合运用 HTML、CSS、JavaScript、jQuery、Canvas 与表单技术。">
+  <title>首页 · 黔味地图</title>
+  <link type="text/css" rel="stylesheet" href="css/style.css">
+  <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+  <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body onload="clockTime()">
+
+<header id="top" class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1>黔味地图<span class="en">Guizhou Flavors Map</span></h1>
+      <p class="tagline">一酸入黔 · 百味成席<span class="en">Sourness enters Guizhou, a hundred flavors fill the table</span></p>
+    </div>
+    <p class="clock">现在 <span id="displayTime">00:00:00</span> ｜ 营业 09:00 - 21:00<span class="en">Now | Opening hours 09:00 - 21:00</span></p>
+    <nav class="site-nav">
+      <a href="index.html" class="current">首页<span class="en">Home</span></a>
+      <a href="dishes.html">美食图鉴<span class="en">Dish guide</span></a>
+      <a href="table.html">风味表格<span class="en">Flavor table</span></a>
+      <a href="order.html">在线点单<span class="en">Order online</span></a>
+      <a href="tech.html">课堂技术<span class="en">Class techniques</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h2 class="hero-title">山里有酸，碗里有鲜<span class="en">Sour in the mountains, fresh in the bowl</span></h2>
+      <p class="lead">贵州菜讲究“酸、辣、香、鲜”：米汤自然发酵的红酸汤、薄如纸的丝娃娃皮、熬到发白的羊肉汤。山里的村寨把同样的食材做出不一样的味道，这一站就带你从一碗汤开始认识黔味。<span class="en">Guizhou cooking is built on sour, spicy, aromatic and fresh flavors: red sour soup fermented from rice water, paper-thin siwawa wrappers, and lamb broth simmered until milky white. In mountain villages, the same ingredients become many different dishes. Start with one bowl of soup and get to know Guizhou.</span></p>
+      <p><button type="button" class="btn-main" onclick="showWelcome()">点我看一句贵州话<span class="en">Click for a Guizhou greeting</span></button></p>
+      <p class="hint">提示：右侧圆形美食图由 setInterval 持续旋转，点“换一道菜”可在十二道菜之间切换。</p>
+      <p class="hint">菜品图片均为真实实拍，来自 Wikimedia Commons；圆形图后的背景为贵州主题插画，已保存在本地 images 目录。</p>
+      <figure class="culture-photo">
+        <img src="images/long-table-feast.jpg" alt="贵州侗寨长桌宴实拍">
+        <figcaption>侗寨长桌宴 · 一桌共黔味<span class="en">Dong village long-table feast · sharing Guizhou flavors</span></figcaption>
+      </figure>
+    </div>
+    <div class="hero-art">
+      <div class="canvas-box">
+        <canvas id="foodCanvas" width="840" height="570"></canvas>
+      </div>
+      <p class="canvas-controls">
+        <button type="button" onclick="changeDish()">换一道菜<span class="en">Next dish</span></button>
+      </p>
+      <p id="canvasNote" class="note">当前菜品：酸汤牛肉 ｜ 圆形图片由 setInterval 持续旋转</p>
+    </div>
+  </section>
+
+  <div class="flavor-ribbon">
+    <div class="ribbon-track">
+      <div class="ribbon-half">
+        <span>红酸汤 <span class="en">Red sour soup</span></span><span>酸汤鱼 <span class="en">Sour soup fish</span></span><span>辣子鸡 <span class="en">Spicy chicken</span></span><span>丝娃娃 <span class="en">Siwawa rolls</span></span><span>恋爱豆腐果 <span class="en">Grilled tofu</span></span><span>烙锅 <span class="en">Griddle pot</span></span><span>折耳根 <span class="en">Fish mint</span></span><span>羊肉粉 <span class="en">Lamb noodles</span></span>
+      </div>
+      <div class="ribbon-half">
+        <span>红酸汤 <span class="en">Red sour soup</span></span><span>酸汤鱼 <span class="en">Sour soup fish</span></span><span>辣子鸡 <span class="en">Spicy chicken</span></span><span>丝娃娃 <span class="en">Siwawa rolls</span></span><span>恋爱豆腐果 <span class="en">Grilled tofu</span></span><span>烙锅 <span class="en">Griddle pot</span></span><span>折耳根 <span class="en">Fish mint</span></span><span>羊肉粉 <span class="en">Lamb noodles</span></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="flavorMap" class="section flavor-map-section">
+    <h2>一城一味 · 黔味地图<span class="en">One city, one flavor · Guizhou flavor map</span></h2>
+    <p class="lead">贵州的山与水把味道分成了不同地域。点一点地图上的圆点，看看当地人桌上最常出现的那一口。<span class="en">Mountains and rivers give each region its own taste. Click a dot on the map to see the dish locals put on the table.</span></p>
+    <div class="map-layout">
+      <div class="map-canvas">
+        <svg viewBox="0 0 360 300" role="img" aria-label="贵州风味地图示意图">
+          <path class="map-shape" d="M70 40 L150 25 L230 45 L280 90 L302 150 L270 220 L200 270 L120 252 L60 200 L45 120 Z"></path>
+          <path class="map-wave" d="M80 130 q20 -16 40 0 t40 0 t40 0 t40 0"></path>
+          <circle class="map-dot active" cx="170" cy="72" r="9" onclick="showRegion('zunyi')"></circle>
+          <text class="map-label" x="170" y="55">遵义</text>
+          <circle class="map-dot" cx="92" cy="150" r="9" onclick="showRegion('anshun')"></circle>
+          <text class="map-label" x="92" y="133">安顺</text>
+          <circle class="map-dot" cx="70" cy="205" r="9" onclick="showRegion('liupanshui')"></circle>
+          <text class="map-label" x="70" y="231">六盘水</text>
+          <circle class="map-dot" cx="190" cy="235" r="9" onclick="showRegion('duyun')"></circle>
+          <text class="map-label" x="190" y="261">都匀</text>
+          <circle class="map-dot" cx="252" cy="182" r="9" onclick="showRegion('qiandongnan')"></circle>
+          <text class="map-label" x="252" y="165">黔东南</text>
+        </svg>
+        <p class="map-tip">点圆点切换城市<span class="en">Click a dot to switch city</span></p>
+      </div>
+      <div id="regionCard" class="region-card">
+        <h3>遵义<span class="en">Zunyi</span></h3>
+        <p class="region-dish">豆花面与羊肉粉<span class="en">Tofu noodles &amp; lamb noodles</span></p>
+        <img src="images/douhuamian.jpg" alt="遵义豆花面实拍">
+        <p class="region-desc">嫩豆花盖在手工宽面上，蘸水用糊辣椒和折耳根；羊肉粉则汤浓肉烂，是遵义人一天的开头。<span class="en">Silken tofu tops handmade broad noodles with a charred-chili dip, while lamb noodles come with a rich broth and tender meat — both are how a day starts in Zunyi.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-links">
+    <h2>这一桌黔味，从哪里开始？<span class="en">Where shall we start this Guizhou feast?</span></h2>
+    <p class="lead">顶部五个导航按钮分别打开五个独立页面，不再是单页往下滑。</p>
+    <div class="link-grid">
+      <a class="link-card" href="dishes.html"><strong>美食图鉴<span class="en">Dish guide</span></strong><span>十二道菜 · 从酸汤到粉面</span></a>
+      <a class="link-card" href="table.html"><strong>风味表格<span class="en">Flavor table</span></strong><span>各城风味 · 辣度与吃法一览</span></a>
+      <a class="link-card" href="order.html"><strong>在线点单<span class="en">Order online</span></strong><span>挑一道喜欢的尝尝</span></a>
+      <a class="link-card" href="tech.html"><strong>课堂技术<span class="en">Class techniques</span></strong><span>六项课堂技术对照</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>黔味地图 · 前端实践课结课项目 ｜ HTML + CSS + JavaScript + jQuery + Canvas + Forms</p>
+    <p class="credit">图片来源：Wikimedia Commons（作者与授权见 images/SOURCES.txt）｜ jQuery 3.7.1 来自 cdnjs，已本地化。</p>
+    <p><a href="#top">返回顶部</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
